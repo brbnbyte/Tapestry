@@ -1,0 +1,68 @@
+{
+	"inputs": [
+		{
+			"name": "address",
+			"type": "text",
+			"prompt": "omg.lol Address",
+			"placeholder": "yourname",
+			"verify": true
+		},
+		{
+			"name": "api_key",
+			"type": "password",
+			"prompt": "API Key",
+			"placeholder": "From your omg.lol account page",
+			"verify": true
+		},
+		{
+			"name": "favorites",
+			"type": "text",
+			"prompt": "Favorite Emoji",
+			"value": "😀❤️🎉☕️📚🎵🎮💻😴🤔",
+			"placeholder": "Shown in the emoji picker"
+		},
+		{
+			"name": "show_statuses",
+			"type": "switch",
+			"prompt": "Show My Statuses in the Timeline",
+			"value": "off"
+		},
+		{
+			"name": "neato_url",
+			"type": "text",
+			"prompt": "Neato Blog URL",
+			"placeholder": "Optional, to post there too",
+			"value": "",
+			"verify": true
+		},
+		{
+			"name": "neato_key",
+			"type": "password",
+			"prompt": "Neato API Key",
+			"placeholder": "Optional",
+			"verify": true
+		},
+		{
+			"name": "neato_tags",
+			"type": "text",
+			"prompt": "Neato Tags",
+			"placeholder": "Optional, like status, micropost",
+			"value": ""
+		},
+		{
+			"name": "mastodon_server",
+			"type": "text",
+			"prompt": "Mastodon Server",
+			"placeholder": "Optional, like mastodon.social",
+			"value": "",
+			"verify": true
+		},
+		{
+			"name": "mastodon_token",
+			"type": "password",
+			"prompt": "Mastodon Token",
+			"placeholder": "Optional, for cross-posting",
+			"verify": true
+		}
+	]
+}

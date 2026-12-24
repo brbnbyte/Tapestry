@@ -1,0 +1,14 @@
+{
+	"id": "pub.neato",
+	"display_name": "Neato Blog",
+	"service_name": "Neato",
+	"icon": "https://neato.pub/apple-touch-icon.png",
+	"default_color": "purple",
+	"item_style": "post",
+	"site_prompt": "Blog URL",
+	"site_placeholder": "https://example.neato.town",
+	"site_help": "Enter the address of your Neato site, then your API key below.",
+	"needs_verification": true,
+	"minimum_app_version": "2.1",
+	"version": 14
+}

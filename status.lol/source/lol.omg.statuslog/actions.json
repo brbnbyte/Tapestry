@@ -1,0 +1,47 @@
+{
+	"items": [
+		{
+			"id": "editStatus",
+			"label": "Edit Status",
+			"icon": "square.and.pencil",
+			"role": "compose",
+			"priority": "secondary"
+		},
+		{
+			"id": "retryNeato",
+			"label": "Post to My Blog",
+			"icon": "arrow.clockwise"
+		},
+		{
+			"id": "retryMastodon",
+			"label": "Cross-post to Mastodon",
+			"icon": "arrow.clockwise"
+		}
+	],
+	"feeds": [
+		{
+			"id": "newStatus",
+			"label": "New Status",
+			"icon": "square.and.pencil",
+			"role": "compose"
+		},
+		{
+			"id": "editLatest",
+			"label": "Edit Latest Status",
+			"icon": "pencil",
+			"role": "compose"
+		}
+	],
+	"drafts": [
+		{
+			"id": "send",
+			"label": "Post",
+			"icon": "paperplane"
+		},
+		{
+			"id": "saveEdit",
+			"label": "Save",
+			"icon": "checkmark"
+		}
+	]
+}

@@ -1,0 +1,32 @@
+{
+	"inputs": [
+		{
+			"name": "token",
+			"type": "password",
+			"prompt": "Neato API Key",
+			"placeholder": "From your Neato settings",
+			"verify": true
+		},
+		{
+			"name": "mastodon_server",
+			"type": "text",
+			"prompt": "Mastodon Server",
+			"placeholder": "Optional, like mastodon.social",
+			"verify": true,
+			"value": ""
+		},
+		{
+			"name": "mastodon_token",
+			"type": "password",
+			"prompt": "Mastodon Token",
+			"placeholder": "Optional, for cross-posting",
+			"verify": true
+		},
+		{
+			"name": "show_posts",
+			"type": "switch",
+			"prompt": "Show My Posts in the Timeline",
+			"value": "on"
+		}
+	]
+}

@@ -1,0 +1,48 @@
+{
+	"items": [
+		{
+			"id": "retryMastodon",
+			"label": "Cross-post to Mastodon",
+			"icon": "arrow.clockwise"
+		},
+		{
+			"id": "editPost",
+			"label": "Edit Post",
+			"icon": "square.and.pencil",
+			"role": "compose",
+			"priority": "secondary"
+		},
+		{
+			"id": "deletePost",
+			"label": "Delete Post",
+			"icon": "trash",
+			"destructive": true
+		}
+	],
+	"feeds": [
+		{
+			"id": "newPost",
+			"label": "New Post",
+			"icon": "square.and.pencil",
+			"role": "compose"
+		},
+		{
+			"id": "editLatest",
+			"label": "Edit Latest Post",
+			"icon": "pencil",
+			"role": "compose"
+		}
+	],
+	"drafts": [
+		{
+			"id": "send",
+			"label": "Post",
+			"icon": "paperplane"
+		},
+		{
+			"id": "saveEdit",
+			"label": "Save",
+			"icon": "checkmark"
+		}
+	]
+}
