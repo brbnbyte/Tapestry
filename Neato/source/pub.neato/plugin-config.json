@@ -10,5 +10,5 @@
 	"site_help": "Enter the address of your Neato site, then your API key below.",
 	"needs_verification": true,
 	"minimum_app_version": "2.1",
-	"version": 14
+	"version": 15
 }

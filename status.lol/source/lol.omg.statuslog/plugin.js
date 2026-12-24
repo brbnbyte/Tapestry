@@ -335,10 +335,11 @@ async function saveEdit(draft) {
 
 // ---- Neato ----
 
-// Tapestry can hand over an empty setting as the word "null".
+// Optional settings start as "off", because Tapestry may insist on something in every box. It can also hand over an empty
+// setting as the word "null".
 function setting(value) {
 	const text = typeof value == "string" ? value.trim() : "";
-	return text == "null" || text == "undefined" ? "" : text;
+	return ["off", "none", "null", "undefined"].includes(text.toLowerCase()) ? "" : text;
 }
 
 function neatoInputs() {
@@ -360,7 +361,7 @@ async function checkNeato() {
 		return;
 	}
 	if (!key || !url) {
-		throw userError("To post to your blog too, enter both your Neato blog's address and an API key. Leave both empty to turn it off.");
+		throw userError("To post to your blog too, enter both your Neato blog's address and an API key. Set both to off if you don't want that.");
 	}
 	await neatoSite(true);
 }
@@ -630,7 +631,7 @@ async function checkMastodon() {
 		return;
 	}
 	if (!server || !key) {
-		throw userError("To cross-post, enter both your Mastodon server and its access token. Leave both empty to turn it off.");
+		throw userError("To cross-post, enter both your Mastodon server and its access token. Set both to off if you don't want that.");
 	}
 
 	const mastodon = mastodonSettings();

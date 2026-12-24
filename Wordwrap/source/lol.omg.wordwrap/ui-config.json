@@ -18,17 +18,18 @@
 		{
 			"name": "mastodon_server",
 			"type": "text",
-			"prompt": "Mastodon Server",
-			"placeholder": "Optional, like mastodon.social",
-			"value": "",
+			"prompt": "Mastodon Server (optional)",
+			"placeholder": "off",
+			"value": "off",
 			"verify": true
 		},
 		{
 			"name": "mastodon_token",
-			"type": "password",
-			"prompt": "Mastodon Token",
-			"placeholder": "Optional, for cross-posting",
-			"verify": true
+			"type": "text",
+			"prompt": "Mastodon Token (optional)",
+			"placeholder": "off",
+			"verify": true,
+			"value": "off"
 		},
 		{
 			"name": "show_entries",

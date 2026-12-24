@@ -2,7 +2,7 @@
 
 Post to a [Neato](https://neato.pub) blog, with photos, tags, drafts and scheduling.
 
-**[Download Neato.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/Neato/Neato.tapestry)** (version 14)
+**[Download Neato.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/Neato/Neato.tapestry)** (version 15)
 
 ## What you need
 
@@ -14,7 +14,7 @@ Post to a [Neato](https://neato.pub) blog, with photos, tags, drafts and schedul
 
 1. Download the file above on your iPhone, iPad or Mac.
 2. In Tapestry, go to **Settings > Connectors > Add a Connector** and pick the file.
-3. Add a new feed with the connector and fill in its settings.
+3. Add a new feed with the connector and fill in its settings. Leave anything marked optional as `off` if you don't use it.
 
 To update, download the new version and add it the same way.
 
@@ -44,7 +44,9 @@ Edit or delete a post from the timeline, or use Edit Latest Post. A deleted post
 
 ### Cross-posting to Mastodon (optional)
 
-On your Mastodon server, go to Preferences > Development and make a new application with the `write:statuses` and `write:media` permissions. Copy its access token into **Mastodon Token**, and enter your server's address. Leave both empty to turn this off. Posts made here are left out of Neato's own Fediverse Power-Up, so they aren't shared twice.
+On your Mastodon server, go to Preferences > Development and make a new application with the `write:statuses` and `write:media` permissions. Copy its access token into **Mastodon Token**, and enter your server's address. Leave both as `off` if you don't want this. Posts made here are left out of Neato's own Fediverse Power-Up, so they aren't shared twice.
+
+The Mastodon token is saved with the feed's other settings and shows on screen, because Tapestry's hidden password boxes can't be optional. You can cancel it at any time on your Mastodon server.
 
 Mastodon gets the title, the text and a link, and up to 4 photos. Anything a post doesn't have is skipped, and long text is cut to fit.
 

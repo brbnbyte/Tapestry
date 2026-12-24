@@ -10,7 +10,7 @@ Add up to 10 photos. Each becomes its own pic with its own alt text, and they sh
 
 **Cross-posting to Mastodon (optional)**
 
-With the Mastodon settings empty, the Mastodon button can have some.pics cross-post with the account connected to omg.lol, one post for each photo. To have this connector do it instead:
+With both Mastodon settings left as `off`, the Mastodon button can have some.pics cross-post with the account connected to omg.lol, one post for each photo. To have this connector do it instead:
 
 Enter your Mastodon server and an access token. On your server, go to Preferences > Development and make an application with the `write:statuses` and `write:media` permissions, then copy its token. Cross-posting is then on for each post, unless you turn it off with the Mastodon button. Up to 4 photos go in one post with your caption and a link. Edits and deletions here also reach the Mastodon copy.
 
@@ -18,6 +18,6 @@ Enter your Mastodon server and an access token. On your server, go to Preference
 
 You can change the caption, alt text, tags and visibility, but not the photo. If something goes wrong after a photo is up, the pic appears in your timeline with a note.
 
-The omg.lol key is sent only to api.omg.lol, and the Mastodon token only to your Mastodon server. Both are kept in your keychain.
+The omg.lol key is sent only to api.omg.lol, and the Mastodon token only to your Mastodon server. The omg.lol key is kept in your keychain. The Mastodon token is saved with the feed's other settings and shows on screen, because Tapestry's hidden password boxes can't be optional. You can cancel it at any time on your Mastodon server.
 
 This is an unofficial connector. It is not made by Neatnik or The Iconfactory.

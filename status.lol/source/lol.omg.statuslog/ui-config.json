@@ -30,39 +30,41 @@
 		{
 			"name": "neato_url",
 			"type": "text",
-			"prompt": "Neato Blog URL",
-			"placeholder": "Optional, to post there too",
-			"value": "",
+			"prompt": "Neato Blog URL (optional)",
+			"placeholder": "off",
+			"value": "off",
 			"verify": true
 		},
 		{
 			"name": "neato_key",
-			"type": "password",
-			"prompt": "Neato API Key",
-			"placeholder": "Optional",
-			"verify": true
+			"type": "text",
+			"prompt": "Neato API Key (optional)",
+			"placeholder": "off",
+			"verify": true,
+			"value": "off"
 		},
 		{
 			"name": "neato_tags",
 			"type": "text",
-			"prompt": "Neato Tags",
-			"placeholder": "Optional, like status, micropost",
-			"value": ""
+			"prompt": "Neato Tags (optional)",
+			"placeholder": "off",
+			"value": "off"
 		},
 		{
 			"name": "mastodon_server",
 			"type": "text",
-			"prompt": "Mastodon Server",
-			"placeholder": "Optional, like mastodon.social",
-			"value": "",
+			"prompt": "Mastodon Server (optional)",
+			"placeholder": "off",
+			"value": "off",
 			"verify": true
 		},
 		{
 			"name": "mastodon_token",
-			"type": "password",
-			"prompt": "Mastodon Token",
-			"placeholder": "Optional, for cross-posting",
-			"verify": true
+			"type": "text",
+			"prompt": "Mastodon Token (optional)",
+			"placeholder": "off",
+			"verify": true,
+			"value": "off"
 		}
 	]
 }

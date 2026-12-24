@@ -13,11 +13,11 @@ All of them can also cross-post to Mastodon if you want.
 
 ## Install
 
-Download a file, then in Tapestry go to **Settings > Connectors > Add a Connector** and pick it. They need Tapestry 2.1 or later.
+Download a file, then in Tapestry go to **Settings > Connectors > Add a Connector** and pick it. When you add a feed, leave anything marked optional as `off` if you don't use it. They need Tapestry 2.1 or later.
 
 ## Privacy
 
-Your keys are entered in Tapestry, never here. Each key is sent only to the service it belongs to.
+Your keys are entered in Tapestry, never here. Your main key is kept in your keychain. Optional ones, like a Mastodon token, are saved with the feed's other settings. Each key is sent only to the service it belongs to.
 
 ## License
 
