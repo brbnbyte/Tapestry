@@ -1,0 +1,12 @@
+{
+	"id": "lol.omg.paste",
+	"display_name": "paste.lol",
+	"service_name": "paste.lol",
+	"icon": "https://cdn.cache.lol/favicons/omg.lol/apple-touch-icon.png",
+	"default_color": "coral",
+	"item_style": "post",
+	"site": "https://api.omg.lol",
+	"needs_verification": true,
+	"minimum_app_version": "2.1",
+	"version": 1
+}

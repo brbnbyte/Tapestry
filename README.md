@@ -7,8 +7,9 @@ Unofficial connectors for posting from [Tapestry](https://tapestry.iconfactory.c
 | [Neato](Neato) | Post to a [Neato](https://neato.pub) blog, with photos, tags, drafts and scheduling. | [Download](https://github.com/brbnbyte/Tapestry/raw/main/Neato/Neato.tapestry) |
 | [status.lol](status.lol) | Post to [status.lol](https://status.lol), with an emoji picker. | [Download](https://github.com/brbnbyte/Tapestry/raw/main/status.lol/status.lol.tapestry) |
 | [Wordwrap](Wordwrap) | Post to your [Wordwrap](https://wordwrap.lol) journal, drafts included. | [Download](https://github.com/brbnbyte/Tapestry/raw/main/Wordwrap/Wordwrap.tapestry) |
+| [paste.lol](paste.lol) | Save text to [paste.lol](https://paste.lol) and get a link to share. | [Download](https://github.com/brbnbyte/Tapestry/raw/main/paste.lol/paste.lol.tapestry) |
 
-All of them can also cross-post to Mastodon if you want.
+Neato, status.lol and Wordwrap can also cross-post to Mastodon if you want.
 
 ## Install
 

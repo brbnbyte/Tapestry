@@ -1,0 +1,43 @@
+{
+	"items": [
+		{
+			"id": "editPaste",
+			"label": "Edit Paste",
+			"icon": "square.and.pencil",
+			"role": "compose",
+			"priority": "secondary"
+		},
+		{
+			"id": "deletePaste",
+			"label": "Delete Paste",
+			"icon": "trash",
+			"destructive": true
+		}
+	],
+	"feeds": [
+		{
+			"id": "newPaste",
+			"label": "New Paste",
+			"icon": "square.and.pencil",
+			"role": "compose"
+		},
+		{
+			"id": "editLatest",
+			"label": "Edit Latest Paste",
+			"icon": "pencil",
+			"role": "compose"
+		}
+	],
+	"drafts": [
+		{
+			"id": "send",
+			"label": "Save",
+			"icon": "paperplane"
+		},
+		{
+			"id": "saveEdit",
+			"label": "Save",
+			"icon": "checkmark"
+		}
+	]
+}

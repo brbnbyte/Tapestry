@@ -1,0 +1,25 @@
+{
+	"inputs": [
+		{
+			"name": "address",
+			"type": "text",
+			"prompt": "omg.lol Address",
+			"placeholder": "yourname",
+			"value": "",
+			"verify": true
+		},
+		{
+			"name": "api_key",
+			"type": "password",
+			"prompt": "omg.lol API Key",
+			"placeholder": "From your omg.lol account page",
+			"verify": true
+		},
+		{
+			"name": "show_pastes",
+			"type": "switch",
+			"prompt": "Show My Pastes in the Timeline",
+			"value": "on"
+		}
+	]
+}
