@@ -2,9 +2,9 @@
 
 Post photos to [some.pics](https://some.pics), with alt text and tags.
 
-**[Download SomePics.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/SomePics/SomePics.tapestry)** (version 4)
+**[Download SomePics.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/SomePics/SomePics.tapestry)** (version 5)
 
-> **Experimental:** the omg.lol API documents a photo upload format that Tapestry connectors can't make, so this one tries sending the photo as a file instead. If your photo isn't accepted, the error lists what some.pics answered.
+> **Experimental:** some.pics may not accept photos straight from Tapestry yet. If yours are refused, fill in the Mastodon settings and they go through your Mastodon server instead.
 
 ## What you need
 
@@ -30,6 +30,10 @@ Enter your omg.lol address and the API key from your omg.lol account page.
 ### Posting
 
 Add up to 10 photos. Each becomes its own pic with its own alt text, and they share the caption and tags. To add tags, end the caption with a line like `#cars #family`, or pick from tags you've used. A hidden pic can be public for a moment while it's being posted.
+
+### How photos get there
+
+The connector first tries to send a photo straight to some.pics, and reads the first one back to check it. some.pics can damage photos sent this way, so a damaged one is taken down again and may be public for a moment. If no direct way works and you've filled in the Mastodon settings, photos go through your Mastodon server instead: each is uploaded there without being posted, read back, and sent to some.pics. That makes them about 8 megapixels at most. The connector remembers what worked.
 
 ### Cross-posting to Mastodon (optional)
 

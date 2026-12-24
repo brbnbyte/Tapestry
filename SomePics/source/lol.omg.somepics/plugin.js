@@ -3,11 +3,14 @@
 // Posts photos to some.pics (https://api.omg.lol/#pics). Your own pics only appear in the timeline when that setting is on.
 //
 // The documentation only shows photos sent as base64 text inside JSON, which a connector can't make from a picked photo.
-// So this sends the photo as a file. The ways to do that are tried in turn, and the one that works is remembered.
+// So this first tries to send the photo as a file, and reads the result back, because some.pics can accept a file and
+// still damage it. The way that works is remembered. If none does and Mastodon is set up, the photo is uploaded there
+// without posting it, read back as bytes, and sent to some.pics the documented way.
 
 const MAX_PHOTOS = 10;
 const MAX_PHOTO_BYTES = 20000000;
 const MASTODON_PHOTO = { maxBytes: 10000000, maxPixels: 4096 };
+const BASE64_CHUNK = 24576;   // a multiple of 3, so the pieces can be joined
 const TIMELINE_PICS = 30;
 const MAX_TAGS = 30;
 const MAX_STORED = 50;
@@ -60,7 +63,9 @@ async function performAction(actionId, target, actionValue) {
 		return await sendDraft(target);
 	}
 	else if (actionId == "editPic") {
-		return editDraft(await getPic(cleanAddress(), picId(target)));
+		// Asking for one pic doesn't give its addresses, so keep the ones in the timeline.
+		const pic = await getPic(cleanAddress(), picId(target));
+		return editDraft({ ...pic, some_pics_url: target.uri, url: target.attachments?.[0]?.url ?? pic.url });
 	}
 	else if (actionId == "editLatest") {
 		const name = cleanAddress();
@@ -207,7 +212,7 @@ async function sendDraft(draft) {
 	for (const [index, photo] of photos.entries()) {
 		let pic;
 		try {
-			pic = await sendPhoto(name, photo.file, photo.details);
+			pic = await sendPhoto(name, photo.file, photo.details, photo.media);
 		}
 		catch (error) {
 			if (items.length == 0) {
@@ -367,7 +372,7 @@ async function retryMastodon(item) {
 function editDraft(pic) {
 	const tags = tagList(pic.tags);
 	const alt = pic.alt_text ?? pic.alt ?? "";
-	const photo = MediaAttachment.createWithUrl(pic.url);
+	const photo = MediaAttachment.createWithUrl(photoUrl(pic));
 	photo.mediaType = "image";
 	photo.text = alt;
 	photo.metadata = { picId: String(pic.id) };
@@ -386,7 +391,7 @@ function editDraft(pic) {
 		draft.contentWarning = copy.warning;
 		draft.rules.fields.contentWarning = CONTENT_WARNING;
 	}
-	draft.metadata = { id: String(pic.id), warning: copy?.warning ?? "" };
+	draft.metadata = { id: String(pic.id), page: pageUrl(pic), photo: photoUrl(pic), warning: copy?.warning ?? "" };
 	draft.actions.add("saveEdit");
 	return draft;
 }
@@ -410,7 +415,7 @@ async function saveEdit(draft) {
 	rememberTags(details.tags);
 	store("details", id, null);
 
-	const item = picItem(name, withDetails(await getPic(name, id), details));
+	const item = picItem(name, withDetails({ ...await getPic(name, id), some_pics_url: draft.metadata.page, url: draft.metadata.photo }, details));
 	const problem = await editCopy(item.uri, details.description, (draft.contentWarning ?? draft.metadata.warning).trim(), details.alt);
 	if (problem) {
 		// Saving again repeats the same change, so an error is safe here and keeps the composer open for it.
@@ -440,7 +445,7 @@ async function deletePic(item) {
 function picItem(name, pic) {
 	const item = Item.createWithUriDate(pageUrl(pic), new Date(Number(pic.created) * 1000 || Date.now()));
 	item.body = pic.description ? paragraphs(pic.description) : "";
-	const photo = MediaAttachment.createWithUrl(pic.url);
+	const photo = MediaAttachment.createWithUrl(photoUrl(pic));
 	photo.mediaType = "image";
 	photo.text = pic.alt_text ?? pic.alt ?? "";
 	item.attachments = [photo];
@@ -449,6 +454,10 @@ function picItem(name, pic) {
 	item.actions.add("editPic");
 	item.actions.add("deletePic");
 	return item;
+}
+
+function photoUrl(pic) {
+	return pic.url || `https://cdn.some.pics/${cleanAddress()}/${pic.id}.${pic.mime == "image/png" ? "png" : "jpg"}`;
 }
 
 function pageUrl(pic) {
@@ -477,33 +486,113 @@ async function listPics(name) {
 const photoName = file => file.mimeType == "image/png" ? "photo.png" : "photo.jpg";
 const formParts = fields => Object.entries(fields).filter(([, value]) => value).map(([name, value]) => ({ name: name, value: value }));
 
-// Ways to send a photo, best guess first.
+// Ways to send a photo directly.
 const WAYS = {
-	"form, pic": (file, fields) => ({ multipart: [ ...formParts(fields), { name: "pic", file: file, filename: photoName(file) } ] }),
-	"form, file": (file, fields) => ({ multipart: [ ...formParts(fields), { name: "file", file: file, filename: photoName(file) } ] }),
+	"text": (file, fields) => ({ base64: file, params: fields }),
 	"raw": (file, fields) => ({ body: file, params: fields }),
-	"text": (file, fields) => ({ base64: file, params: fields })
+	"form, file": (file, fields) => ({ multipart: [ ...formParts(fields), { name: "file", file: file, filename: photoName(file) } ] }),
+	"form, pic": (file, fields) => ({ multipart: [ ...formParts(fields), { name: "pic", file: file, filename: photoName(file) } ] })
 };
+const THROUGH_MASTODON = "mastodon";
 
-// Uploads one photo and returns the pic as it was saved.
-async function sendPhoto(name, file, details) {
+// Uploads one photo and returns the pic as it was saved. "media" is the photo's id on Mastodon, if it's there already.
+async function sendPhoto(name, file, details, media = null) {
 	const fields = { description: details.description, alt_text: details.alt, tags: details.tags.join(", ") };
-	const known = getItem("way");
+	const known = getItem("goodWay");
 	const answers = [];
-	for (const way of WAYS[known] ? [known] : Object.keys(WAYS)) {
-		const result = await tryUpload(name, file, details, WAYS[way](file, fields));
+	const direct = WAYS[known] ? [known] : known == THROUGH_MASTODON && mastodonSettings() ? [] : Object.keys(WAYS);
+	for (const way of direct) {
+		const result = await tryUpload(name, file, details, WAYS[way](file, fields), way != known);
 		if (result.pic) {
-			setItem("way", way);
+			if (result.checked) {
+				setItem("goodWay", way);
+			}
 			rememberPic(result.pic.id);
 			return result.pic;
 		}
 		answers.push(`${way}: ${result.refusal}`);
 	}
-	throw userError(`some.pics didn't take the photo. ${answers.join(" / ")}`);
+	if (!mastodonSettings()) {
+		throw userError(`some.pics can't take photos straight from Tapestry yet. Fill in the Mastodon settings and they'll go through there instead. (${answers.join(" / ")})`);
+	}
+
+	const photo = await throughMastodon(file, media);
+	const result = await tryUpload(name, { byteSize: photo.length * 0.75 }, details, { json: { pic: photo, ...fields } }, false);
+	if (!result.pic) {
+		throw userError(`some.pics didn't take the photo: ${result.refusal}`);
+	}
+	setItem("goodWay", THROUGH_MASTODON);
+	rememberPic(result.pic.id);
+	return result.pic;
+}
+
+// Uploads a photo to Mastodon without posting it, and returns it as base64 text.
+async function throughMastodon(file, media) {
+	const id = media ?? await uploadToMastodon(await imageTransform(file, ["jpeg", "png"], MASTODON_PHOTO), "", DEFAULT_LIMITS);
+	try {
+		const mastodon = mastodonSettings();
+		let url;
+		try {
+			url = (await fetch(`${mastodon.url}/api/v1/media/${encodeURIComponent(id)}`, { headers: mastodon.headers }).json()).url;
+		}
+		catch (error) {
+			console.log(`couldn't find the upload: ${error}`);
+		}
+		if (!url) {
+			throw userError("Mastodon didn't say where the photo is. Try again in a bit.");
+		}
+		return await readPhoto(url);
+	}
+	finally {
+		if (!media) {
+			await forgetMedia(id);
+		}
+	}
+}
+
+// The photo as base64 text.
+async function readPhoto(url) {
+	let bytes;
+	try {
+		const response = await fetch(url).response();
+		if (response.status == 404 || response.status == 410) {
+			throw userError("Mastodon no longer has the photo. Add it to a new post.");
+		}
+		if (!response.ok) {
+			throw userError(`Couldn't read the photo back from Mastodon (${response.status}). Nothing was posted for it.`);
+		}
+		bytes = await response.bytes();
+	}
+	catch (error) {
+		throw error.userMessage ? error : userError("Lost the connection while reading the photo. Try again.");
+	}
+	const isImage = (bytes[0] == 0xFF && bytes[1] == 0xD8) || (bytes[0] == 0x89 && bytes[1] == 0x50) || (bytes[0] == 0x52 && bytes[1] == 0x49);
+	if (!isImage) {
+		throw userError("Mastodon didn't send the photo back. Try again in a bit.");
+	}
+	const parts = [];
+	for (let start = 0; start < bytes.length; start += BASE64_CHUNK) {
+		parts.push(btoa(String.fromCharCode.apply(null, bytes.subarray(start, start + BASE64_CHUNK))));
+	}
+	return parts.join("");
+}
+
+// Mastodon also clears out unposted uploads by itself, so it's fine if this fails.
+async function forgetMedia(id) {
+	const mastodon = mastodonSettings();
+	if (!id || !mastodon) {
+		return;
+	}
+	try {
+		await withTimeout(fetch.delete(`${mastodon.url}/api/v1/media/${encodeURIComponent(id)}`, { headers: mastodon.headers }).response(), 5000);
+	}
+	catch (error) {
+		console.log(`couldn't delete the upload: ${error}`);
+	}
 }
 
 // Returns { pic } or { refusal }. When the answer gets lost, it looks for the pic, because trying again would post it twice.
-async function tryUpload(name, file, details, options) {
+async function tryUpload(name, file, details, options, isNew) {
 	const startedAt = Date.now();
 	let refusal = null;
 	try {
@@ -514,7 +603,7 @@ async function tryUpload(name, file, details, options) {
 			readAnswer(response, json);   // the key is wrong, whatever way the photo is sent
 		}
 		if (response.ok && json?.request?.success === true && saved?.id) {
-			return await checkUpload(name, file, saved);
+			return await checkUpload(name, file, saved, isNew);
 		}
 		refusal = `${response.status} ${plainText(saved?.message).slice(0, 120) || (json == null ? "(no message)" : "")}`.trim();
 		if (response.status < 500 && json != null) {
@@ -543,7 +632,7 @@ async function tryUpload(name, file, details, options) {
 		&& [squeeze(details.description), ""].includes(squeeze(other.description))
 		&& [squeeze(details.alt), ""].includes(squeeze(other.alt_text ?? other.alt)));
 	if (match) {
-		return { pic: match };
+		return isNew && await isDamaged(match) ? { refusal: `${refusal ?? "no answer"}, and the photo came out damaged. Delete ${pageUrl(match)}` } : { pic: match };
 	}
 	if (refusal) {
 		return { refusal: refusal };
@@ -551,8 +640,8 @@ async function tryUpload(name, file, details, options) {
 	throw userError("Couldn't reach some.pics, and the photo wasn't posted. Try again.");
 }
 
-// A server that expects something else could save a file that isn't a picture. Then take it down again.
-async function checkUpload(name, file, saved) {
+// A file sent in a way some.pics doesn't expect can come out damaged, or not be a picture at all. Then take it down again.
+async function checkUpload(name, file, saved, isNew) {
 	let pic = saved;
 	try {
 		pic = { ...saved, ...await getPic(name, saved.id) };
@@ -560,17 +649,38 @@ async function checkUpload(name, file, saved) {
 	catch (error) {
 		console.log(`couldn't read the new pic: ${error}`);
 	}
-	if (looksWhole(pic, file)) {
-		return { pic: pic };
+	const damaged = !looksWhole(pic, file) || (isNew ? await isDamaged(pic) : false);
+	if (!damaged) {
+		return { pic: pic, checked: damaged === false };
 	}
-	const refusal = `saved a broken pic (${pic.mime || "unknown type"}, ${pic.size ?? "?"} of ${file.byteSize} bytes)`;
 	try {
 		await request(fetch.delete(picUrl(name, saved.id), { headers: authHeaders() }));
 	}
 	catch (error) {
-		throw userError(`some.pics ${refusal}. It couldn't be removed, so delete ${pageUrl(pic)} yourself.`);
+		throw userError(`some.pics damaged the photo, and it couldn't be taken down. Delete ${pageUrl(pic)} yourself.`);
 	}
-	return { refusal: `${refusal}, removed` };
+	return { refusal: "it came out damaged, so it was taken down" };
+}
+
+// Reads the saved photo back. some.pics has turned every "+" in a file into a space, which a real photo never lacks.
+// Returns null when the photo can't be read.
+async function isDamaged(pic) {
+	for (const wait of [0, 1500, 4000]) {
+		await sleep(wait);
+		try {
+			const bytes = await fetch(photoUrl(pic)).bytes();
+			const seen = new Array(256).fill(false);
+			for (const byte of bytes) {
+				seen[byte] = true;
+			}
+			const isImage = (bytes[0] == 0xFF && bytes[1] == 0xD8) || (bytes[0] == 0x89 && bytes[1] == 0x50);
+			return !isImage || (bytes.length > 4000 && !seen[0x2B]) || (bytes.length > 100000 && seen.includes(false));
+		}
+		catch (error) {
+			console.log(`couldn't read the photo back: ${error}`);
+		}
+	}
+	return null;
 }
 
 function looksWhole(pic, file) {

@@ -8,6 +8,10 @@ Enter your omg.lol address and the API key from your omg.lol account page.
 
 Add up to 10 photos. Each becomes its own pic with its own alt text, and they share the caption and tags. To add tags, end the caption with a line like `#cars #family`, or pick from tags you've used. A hidden pic can be public for a moment while it's being posted.
 
+**How photos get there**
+
+The connector first tries to send a photo straight to some.pics, and reads the first one back to check it. some.pics can damage photos sent this way, so a damaged one is taken down again and may be public for a moment. If no direct way works and you've filled in the Mastodon settings, photos go through your Mastodon server instead: each is uploaded there without being posted, read back, and sent to some.pics. That makes them about 8 megapixels at most. The connector remembers what worked.
+
 **Cross-posting to Mastodon (optional)**
 
 With both Mastodon settings left as `off`, the Mastodon button can have some.pics cross-post with the account connected to omg.lol, one post for each photo. To have this connector do it instead:
