@@ -8,8 +8,9 @@ Unofficial connectors for posting from [Tapestry](https://tapestry.iconfactory.c
 | [status.lol](status.lol) | Post to [status.lol](https://status.lol), with an emoji picker. | [Download](https://github.com/brbnbyte/Tapestry/raw/main/status.lol/status.lol.tapestry) |
 | [Wordwrap](Wordwrap) | Post to your [Wordwrap](https://wordwrap.lol) journal, drafts included. | [Download](https://github.com/brbnbyte/Tapestry/raw/main/Wordwrap/Wordwrap.tapestry) |
 | [paste.lol](paste.lol) | Save text to [paste.lol](https://paste.lol) and get a link to share. | [Download](https://github.com/brbnbyte/Tapestry/raw/main/paste.lol/paste.lol.tapestry) |
+| [some.pics](SomePics) | Post photos to [some.pics](https://some.pics), with alt text and tags. | [Download](https://github.com/brbnbyte/Tapestry/raw/main/SomePics/SomePics.tapestry) |
 
-Neato, status.lol and Wordwrap can also cross-post to Mastodon if you want.
+Neato, status.lol, Wordwrap and some.pics can also cross-post to Mastodon if you want.
 
 ## Install
 
