@@ -2,7 +2,7 @@
 
 Post to a [Bear Blog](https://bearblog.dev), with photos, tags, drafts and scheduling.
 
-**[Download BearBlog.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/BearBlog/BearBlog.tapestry)** (version 3)
+**[Download BearBlog.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/BearBlog/BearBlog.tapestry)** (version 4)
 
 > **Untested.** This one has passed simulated tests, but nobody has tried it on a real account yet. Try a draft first. If you do, please [open an issue](https://github.com/brbnbyte/Tapestry/issues) to say how it went.
 

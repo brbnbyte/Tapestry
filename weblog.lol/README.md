@@ -2,7 +2,7 @@
 
 Post to your [weblog.lol](https://weblog.lol) blog on omg.lol, with photos, tags and drafts.
 
-**[Download weblog.lol.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/weblog.lol/weblog.lol.tapestry)** (version 1)
+**[Download weblog.lol.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/weblog.lol/weblog.lol.tapestry)** (version 2)
 
 > **Untested.** This one has passed simulated tests, but nobody has tried it on a real account yet. Try a draft first. If you do, please [open an issue](https://github.com/brbnbyte/Tapestry/issues) to say how it went.
 

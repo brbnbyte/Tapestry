@@ -2,7 +2,7 @@
 
 Post to a [Scribbles](https://scribbles.page) blog, with photos, tags and drafts.
 
-**[Download Scribbles.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/Scribbles/Scribbles.tapestry)** (version 3)
+**[Download Scribbles.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/Scribbles/Scribbles.tapestry)** (version 4)
 
 > **Untested.** This one has passed simulated tests, but nobody has tried it on a real account yet. Try a draft first. If you do, please [open an issue](https://github.com/brbnbyte/Tapestry/issues) to say how it went.
 

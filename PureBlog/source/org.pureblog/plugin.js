@@ -19,7 +19,16 @@ function siteUrl() {
 	if (!typed) {
 		throw userError("Enter your site's address, like https://example.com.");
 	}
-	return /^https?:\/\//i.test(typed) ? typed : "https://" + typed;
+	const url = /^https?:\/\//i.test(typed) ? typed : "https://" + typed;
+	if (/^http:/i.test(url) && !isLocal(hostOf(url).replace(/:\d+$/, ""))) {
+		throw userError("Use your site's https address. With http, others on the network could read your API token.");
+	}
+	return url;
+}
+
+// A site at home often has no certificate.
+function isLocal(host) {
+	return /^(localhost|127\.\d+\.\d+\.\d+|10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$|\.(local|test)$/.test(host);
 }
 
 function serviceInputs() {
@@ -250,10 +259,11 @@ function photoName(file) {
 // ---- Settings ----
 
 async function getConfig(refresh) {
-	const inputs = JSON.stringify([...serviceInputs(), mastodonSettings()?.url ?? ""]);
+	const inputs = checksum(JSON.stringify([...serviceInputs(), mastodonSettings()?.url ?? ""]));
 	let saved = readStored("config");
 	if (saved.inputs != inputs) {
 		saved = null;   // saved settings only count for the inputs they were made from
+		setItem("config", "{}");   // earlier versions kept the key itself in here
 	}
 	if (!refresh && saved && Date.now() - saved.savedAt < CONFIG_LIFETIME) {
 		return saved;
@@ -271,6 +281,16 @@ async function getConfig(refresh) {
 		}
 		throw error;
 	}
+}
+
+// Tells whether the inputs changed. The key is one of them and belongs only in the keychain, so it's never saved here, and
+// it can't be worked out from this number.
+function checksum(text) {
+	let sum = 0x811C9DC5;
+	for (let index = 0; index < text.length; index++) {
+		sum = Math.imul(sum ^ text.charCodeAt(index), 0x01000193) >>> 0;
+	}
+	return sum.toString(16);
 }
 
 function readStored(name) {

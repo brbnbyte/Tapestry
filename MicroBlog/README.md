@@ -2,7 +2,7 @@
 
 Post to a [Micro.blog](https://micro.blog) blog, with photos, categories, drafts and scheduling.
 
-**[Download MicroBlog.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/MicroBlog/MicroBlog.tapestry)** (version 3)
+**[Download MicroBlog.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/MicroBlog/MicroBlog.tapestry)** (version 4)
 
 > **Untested.** This one has passed simulated tests, but nobody has tried it on a real account yet. Try a draft first. If you do, please [open an issue](https://github.com/brbnbyte/Tapestry/issues) to say how it went.
 

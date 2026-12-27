@@ -2,7 +2,7 @@
 
 Post to a [Pagecord](https://pagecord.com) blog, with photos, tags, drafts and scheduling.
 
-**[Download Pagecord.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/Pagecord/Pagecord.tapestry)** (version 3)
+**[Download Pagecord.tapestry](https://github.com/brbnbyte/Tapestry/raw/main/Pagecord/Pagecord.tapestry)** (version 4)
 
 > **Untested.** This one has passed simulated tests, but nobody has tried it on a real account yet. Try a draft first. If you do, please [open an issue](https://github.com/brbnbyte/Tapestry/issues) to say how it went.
 

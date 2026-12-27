@@ -162,10 +162,11 @@ function photoName(file) {
 // ---- Settings ----
 
 async function getConfig(refresh) {
-	const inputs = JSON.stringify([...serviceInputs(), mastodonSettings()?.url ?? ""]);
+	const inputs = checksum(JSON.stringify([...serviceInputs(), mastodonSettings()?.url ?? ""]));
 	let saved = readStored("config");
 	if (saved.inputs != inputs) {
 		saved = null;   // saved settings only count for the inputs they were made from
+		setItem("config", "{}");   // earlier versions kept the key itself in here
 	}
 	if (!refresh && saved && Date.now() - saved.savedAt < CONFIG_LIFETIME) {
 		return saved;
@@ -183,6 +184,16 @@ async function getConfig(refresh) {
 		}
 		throw error;
 	}
+}
+
+// Tells whether the inputs changed. The key is one of them and belongs only in the keychain, so it's never saved here, and
+// it can't be worked out from this number.
+function checksum(text) {
+	let sum = 0x811C9DC5;
+	for (let index = 0; index < text.length; index++) {
+		sum = Math.imul(sum ^ text.charCodeAt(index), 0x01000193) >>> 0;
+	}
+	return sum.toString(16);
 }
 
 function readStored(name) {
@@ -854,9 +865,14 @@ async function removePost(config, post) {
 	await micropub(config, { action: "delete", url: post.url });
 }
 
+// The key goes along with each photo, so only the service itself will do.
+function mediaAddress(config) {
+	return config.media?.startsWith(originOf(MEDIA) + "/") ? config.media : MEDIA;
+}
+
 async function uploadPhoto(config, file) {
 	const parts = [ ...mediaFields(config), { name: "file", file: file, filename: photoName(file) } ];
-	const { response, json } = await call(fetch.post(config.media ?? MEDIA, { headers: micropubHeaders(), multipart: parts }));
+	const { response, json } = await call(fetch.post(mediaAddress(config), { headers: micropubHeaders(), multipart: parts }));
 	const url = response.headers.get("Location") ?? json?.url;
 	if (!url) {
 		throw userError(`The photo uploaded, but ${SERVICE.name} didn't say where it is.`);
