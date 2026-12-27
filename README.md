@@ -36,6 +36,10 @@ Download a file, then in Tapestry go to **Settings > Connectors > Add a Connecto
 
 Your keys are entered in Tapestry, never here. Your main key is kept in your keychain. Optional ones, like a Mastodon token, are saved with the feed's other settings. Each key is sent only to the service it belongs to.
 
+## AI disclosure
+
+These connectors were developed with the help of AI, using Claude by Anthropic and open-source models run locally. The full source is in each connector's folder, so you can check what it does before you install it. If something doesn't work right or the vibes are off, please [open an issue](https://github.com/brbnbyte/Tapestry/issues).
+
 ## License
 
 [MIT](LICENSE). The status.lol emoji list comes from [unicode-emoji-json](https://github.com/muan/unicode-emoji-json) and [emojilib](https://github.com/muan/emojilib) by Mu-An Chiou, also MIT.
