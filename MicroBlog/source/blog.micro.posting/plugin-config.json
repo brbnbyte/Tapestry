@@ -1,0 +1,12 @@
+{
+	"id": "blog.micro.posting",
+	"display_name": "Micro.blog Posting",
+	"service_name": "Micro.blog",
+	"icon": "https://cdn.micro.blog/images/icons/favicon_192.png",
+	"default_color": "gold",
+	"item_style": "post",
+	"site": "https://microblog.dev",
+	"needs_verification": true,
+	"minimum_app_version": "2.1",
+	"version": 3
+}

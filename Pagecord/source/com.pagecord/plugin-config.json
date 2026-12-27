@@ -1,0 +1,12 @@
+{
+	"id": "com.pagecord",
+	"display_name": "Pagecord",
+	"service_name": "Pagecord",
+	"icon": "https://pagecord.com/apple-touch-icon.png",
+	"default_color": "green",
+	"item_style": "post",
+	"site": "https://help.pagecord.com",
+	"needs_verification": true,
+	"minimum_app_version": "2.1",
+	"version": 3
+}

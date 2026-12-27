@@ -1,0 +1,33 @@
+{
+	"inputs": [
+		{
+			"name": "api_key",
+			"type": "password",
+			"prompt": "Pagecord API Key",
+			"placeholder": "From Settings > API",
+			"verify": true
+		},
+		{
+			"name": "mastodon_server",
+			"type": "text",
+			"prompt": "Mastodon Server (optional)",
+			"placeholder": "off",
+			"value": "off",
+			"verify": true
+		},
+		{
+			"name": "mastodon_token",
+			"type": "text",
+			"prompt": "Mastodon Token (optional)",
+			"placeholder": "off",
+			"value": "off",
+			"verify": true
+		},
+		{
+			"name": "show_posts",
+			"type": "switch",
+			"prompt": "Show My Posts in the Timeline",
+			"value": "off"
+		}
+	]
+}

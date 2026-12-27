@@ -1,0 +1,12 @@
+{
+	"id": "page.pika",
+	"display_name": "Pika",
+	"service_name": "Pika",
+	"icon": "https://pika.page/apple-touch-icon.png",
+	"default_color": "red",
+	"item_style": "post",
+	"site": "https://pika.page",
+	"needs_verification": true,
+	"minimum_app_version": "2.1",
+	"version": 3
+}

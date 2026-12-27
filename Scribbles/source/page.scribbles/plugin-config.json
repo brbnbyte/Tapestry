@@ -1,0 +1,12 @@
+{
+	"id": "page.scribbles",
+	"display_name": "Scribbles",
+	"service_name": "Scribbles",
+	"icon": "https://scribbles.page/scribbles-apple-touch-icon.png",
+	"default_color": "gold",
+	"item_style": "post",
+	"site": "https://scribbles.page",
+	"needs_verification": true,
+	"minimum_app_version": "2.1",
+	"version": 3
+}

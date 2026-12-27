@@ -1,0 +1,12 @@
+{
+	"id": "dev.bearblog",
+	"display_name": "Bear Blog",
+	"service_name": "Bear Blog",
+	"icon": "https://bearblog.dev/static/favicon.png",
+	"default_color": "gray",
+	"item_style": "post",
+	"site": "https://docs.bearblog.dev",
+	"needs_verification": true,
+	"minimum_app_version": "2.1",
+	"version": 3
+}

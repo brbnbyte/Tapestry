@@ -1,0 +1,41 @@
+{
+	"inputs": [
+		{
+			"name": "blog",
+			"type": "text",
+			"prompt": "Blog Address (if you have several)",
+			"placeholder": "off",
+			"value": "off",
+			"verify": true
+		},
+		{
+			"name": "api_key",
+			"type": "password",
+			"prompt": "Micro.blog App Token",
+			"placeholder": "From Account > App tokens",
+			"verify": true
+		},
+		{
+			"name": "mastodon_server",
+			"type": "text",
+			"prompt": "Mastodon Server (optional)",
+			"placeholder": "off",
+			"value": "off",
+			"verify": true
+		},
+		{
+			"name": "mastodon_token",
+			"type": "text",
+			"prompt": "Mastodon Token (optional)",
+			"placeholder": "off",
+			"value": "off",
+			"verify": true
+		},
+		{
+			"name": "show_posts",
+			"type": "switch",
+			"prompt": "Show My Posts in the Timeline",
+			"value": "off"
+		}
+	]
+}

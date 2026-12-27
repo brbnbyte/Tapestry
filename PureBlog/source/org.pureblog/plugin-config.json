@@ -1,0 +1,12 @@
+{
+	"id": "org.pureblog",
+	"display_name": "Pure Blog",
+	"service_name": "Pure Blog",
+	"icon": "https://raw.githubusercontent.com/kevquirk/pureblog/main/assets/images/favicon.png",
+	"default_color": "blue",
+	"item_style": "post",
+	"site": "https://github.com",
+	"needs_verification": true,
+	"minimum_app_version": "2.1",
+	"version": 3
+}
